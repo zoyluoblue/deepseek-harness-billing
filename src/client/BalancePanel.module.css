@@ -1,0 +1,310 @@
+/* Settings content column. Follows the shipped settings rhythm — a data block
+ * first, then hairline-separated "label + description / control" rows — so the
+ * page reads as part of Settings rather than an embedded widget. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0 12px;
+}
+
+.heading {
+  font-size: 14px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.headRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stamp {
+  font-size: 11.5px;
+  color: var(--dsw-alias-label-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background var(--ds-transition-duration, 0.2s) var(--ds-ease-in-out, ease);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.primary {
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 18px;
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--dsw-alias-button-primary-hover);
+}
+
+/* ---- currency cards ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.total {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-primary);
+}
+
+.totalLow {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.code {
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.bar {
+  display: flex;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dsw-specific-selector);
+  overflow: hidden;
+}
+
+.barToppedUp {
+  height: 100%;
+  background: var(--dsw-alias-state-business-primary);
+}
+
+.barGranted {
+  height: 100%;
+  background: var(--dsw-alias-state-success-primary);
+}
+
+.barLow {
+  height: 100%;
+  background: var(--dsw-alias-state-warn-primary);
+}
+
+.split {
+  display: flex;
+  gap: 18px;
+}
+
+.splitItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.splitKey {
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.splitValue {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* ---- banners ---- */
+
+.banner {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.banner svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.bannerWarn {
+  background: var(--dsw-alias-state-warn-tertiary);
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.bannerError {
+  background: var(--dsw-alias-interactive-bg-hover-danger);
+  color: var(--dsw-alias-state-error-primary);
+}
+
+/* ---- rows ---- */
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--dsw-alias-border-l1);
+}
+
+/* A column, not bare inline spans: the title and hint are <span>s, so
+ * `margin-top` on an inline box is ignored and the two ran together on one
+ * line. Flex blockifies the children and makes the gap real. */
+.rowLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 14px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.rowHint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.rowValue {
+  flex: none;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- empty / unconfigured ---- */
+
+.hollow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 16px 22px;
+  text-align: center;
+}
+
+.hollowIcon {
+  color: var(--dsw-alias-label-caption);
+}
+
+.hollowTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.hollowBody {
+  max-width: 34ch;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* ---- skeletons ---- */
+
+.skeletonLine {
+  display: block;
+  height: 11px;
+  border-radius: 5px;
+  background: var(--dsw-alias-bg-skeleton);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonTotal {
+  width: 104px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.skeletonLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dsw-alias-interactive-bg-hover),
+    transparent
+  );
+  animation: dsh-billing-panel-shimmer 1.4s infinite;
+}
+
+@keyframes dsh-billing-panel-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .skeletonLine::after {
+    animation: none;
+  }
+}

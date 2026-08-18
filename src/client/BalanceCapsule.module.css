@@ -1,0 +1,179 @@
+/* Geometry from the harness Button `.sm` variant (h28 / r14 / pad 0 10 /
+ * 12·18), so the capsule sits on the same rhythm as every other compact
+ * control. Colors come from --dsw-alias-* semantic aliases only; this plugin
+ * defines no theme of its own and carries no light/dark selectors. */
+
+.capsule {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    background var(--ds-transition-duration, 0.2s) var(--ds-ease-in-out, ease),
+    color var(--ds-transition-duration, 0.2s) var(--ds-ease-in-out, ease),
+    border-color var(--ds-transition-duration, 0.2s) var(--ds-ease-in-out, ease);
+}
+
+.capsule:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.capsule:active {
+  background: var(--dsw-alias-interactive-bg-active);
+}
+
+.capsule:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  display: inline-flex;
+}
+
+/* Tabular figures so a changing amount never shifts the row. */
+.amount {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+
+.ok .amount {
+  color: var(--dsw-alias-label-primary);
+  font-weight: 500;
+}
+
+.low {
+  color: var(--dsw-alias-state-warn-label);
+  background: var(--dsw-alias-state-warn-tertiary);
+}
+
+.low .amount {
+  font-weight: 500;
+}
+
+.error {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.unconfigured {
+  color: var(--dsw-alias-label-tertiary);
+  border-color: var(--dsw-alias-border-l3);
+  border-style: dashed;
+}
+
+/* Locked to the typeset width of a rendered amount so the row does not jump
+ * when the skeleton is replaced by the real value. */
+.skeleton {
+  display: block;
+  width: 74px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--dsw-alias-bg-skeleton);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dsw-alias-interactive-bg-hover),
+    transparent
+  );
+  animation: dsh-billing-shimmer 1.4s infinite;
+}
+
+@keyframes dsh-billing-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- rail (wide === false): 56px column, no room for digits ---- */
+
+.rail {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition: background var(--ds-transition-duration, 0.2s) var(--ds-ease-in-out, ease);
+}
+
+.rail:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.rail:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.rail.low {
+  color: var(--dsw-alias-state-warn-label);
+  background: transparent;
+}
+
+.rail.error {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.rail.unconfigured {
+  color: var(--dsw-alias-label-caption);
+  border: none;
+}
+
+/* The pip appears only for low and error: a healthy balance has no business
+ * drawing the eye in peripheral vision. */
+.pip {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  /* Ring in the sidebar fill so the pip reads as separate from the icon. */
+  border: 1.5px solid var(--dsw-specific-sidebar-fill);
+}
+
+.pipLow {
+  background: var(--dsw-alias-state-warn-primary);
+}
+
+.pipError {
+  background: var(--dsw-alias-state-error-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capsule,
+  .rail {
+    transition: none;
+  }
+
+  .skeleton::after {
+    animation: none;
+  }
+}

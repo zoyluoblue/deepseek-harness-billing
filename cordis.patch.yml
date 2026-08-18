@@ -1,0 +1,37 @@
+# Layer applied when a profile lists this bundle.
+#
+# Three rows, deliberately separate so a composition can take only what it can
+# use. Disable any of them by id in your own profile patch layer.
+#
+#   billing         the ctx.billing service. Also the browser row: this package
+#                   declares `dsh.client`, so the same entry that mounts the
+#                   host service is what the client-modules scanner reads to
+#                   serve the sidebar capsule and the settings pages.
+#   billing-command /balance. Needs a command plane; a headless composition has
+#                   none and should disable this row.
+#   billing-route   GET /billing/balance, the browser half's data channel.
+#                   Needs `webServer`, so it only activates under the Web app.
+- insert:
+    - id: billing
+      name: '@zoytown/dsh-billing'
+      config:
+        # Credential *reference*, never the secret: the value lives with the
+        # credentials provider and is resolved per read, so rotating a key in
+        # the Models page reaches the next query without a restart.
+        apiKeyEnv: DEEPSEEK_API_KEY
+        # Only the official platform serves /user/balance. This is intentionally
+        # NOT $DEEPSEEK_BASE_URL, which users point at gateways.
+        baseURL: https://api.deepseek.com
+        cacheTtlMs: 60000
+        lowBalanceThreshold: 10
+
+    - id: billing-command
+      name: '@zoytown/dsh-billing/command'
+
+    - id: billing-route
+      name: '@zoytown/dsh-billing/route'
+      config:
+        # Loopback is always allowed. Add a bare `host` or `host:port` here
+        # only for a deployment that deliberately serves the UI off-machine —
+        # this route answers account data and defaults to closed.
+        trustedHosts: []
